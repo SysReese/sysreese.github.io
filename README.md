@@ -28,3 +28,9 @@ npm run dev
 ```
 
 Push to `main` to publish. GitHub Actions builds the site and deploys it to GitHub Pages.
+
+## Visitor statistics
+
+GoatCounter collects visit estimates on the live site when the GitHub Actions repository variable `GOATCOUNTER_SITE` contains the dashboard subdomain. For example, enter `your-account` for `https://your-account.goatcounter.com/`. A deployment applies changes to the variable.
+
+Keep the dashboard restricted to signed-in users. Exclude your visits in GoatCounter under **Settings → Tracking → Ignore IPs**. The browser exclusion in the GoatCounter guide also works when your public IP changes. [GoatCounter exclusion guide](https://www.goatcounter.com/help/skip-dev)
