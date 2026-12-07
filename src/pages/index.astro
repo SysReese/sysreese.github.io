@@ -1,59 +1,161 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { AVATAR_PATH, SITE_BIO, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<SiteLayout title={SITE_TITLE} description={SITE_DESCRIPTION} mainClass="home">
+	<div class="hero shell">
+		<div class="intro">
+			<p class="handle">SysReese</p>
+			<h1>{SITE_TITLE}</h1>
+			<p class="bio">{SITE_BIO}</p>
+			<a class="blog-link" href="/blog/">Visit the blog <span aria-hidden="true">→</span></a>
+		</div>
+
+		<div class="portrait-stage">
+			<div class="portrait-frame">
+				<img
+					src={AVATAR_PATH}
+					alt="SysReese’s 8-bit polar bear avatar in a purple hood"
+					width="512"
+					height="512"
+					fetchpriority="high"
+				/>
+			</div>
+		</div>
+	</div>
+</SiteLayout>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(2.5rem, 6vw, 6rem);
+		padding-block: clamp(3rem, 8vw, 7rem);
+	}
+
+	.handle {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		margin-block: 0 1.375rem;
+		color: var(--lime);
+		font: 700 0.875rem var(--mono);
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+	}
+
+	.handle::before {
+		width: 0.5rem;
+		height: 0.5rem;
+		background: currentColor;
+		content: '';
+	}
+
+	h1 {
+		max-width: 8ch;
+		margin-block-end: 1.75rem;
+		font-size: clamp(4.125rem, 8.6vw, 8rem);
+		line-height: 0.89;
+		letter-spacing: -0.07em;
+	}
+
+	.bio {
+		max-width: 35ch;
+		margin-block: 0 2rem;
+		color: var(--muted);
+		font-size: clamp(1.125rem, 1.75vw, 1.375rem);
+		line-height: 1.55;
+	}
+
+	.blog-link {
+		display: inline-flex;
+		min-height: 3rem;
+		align-items: center;
+		gap: 1.25rem;
+		padding: 0.625rem 1rem;
+		border: 1px solid transparent;
+		border-radius: 0.375rem;
+		background: var(--accent);
+		color: var(--ink);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.blog-link:hover {
+		background: var(--text);
+		color: var(--ink);
+	}
+
+	.portrait-stage {
+		position: relative;
+		isolation: isolate;
+		width: 100%;
+		max-width: 29rem;
+		padding: clamp(0.75rem, 2.4vw, 1.625rem);
+		justify-self: end;
+	}
+
+	.portrait-stage::before {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background-image: radial-gradient(circle, #64508e 1px, transparent 1.5px);
+		background-size: 0.875rem 0.875rem;
+		mask-image: linear-gradient(135deg, transparent, black 62%);
+		content: '';
+	}
+
+	.portrait-frame {
+		position: relative;
+		padding: 0.625rem;
+		border: 1px solid #6d58a0;
+		background: #1d142c;
+		box-shadow: 0.625rem 0.625rem 0 #29203f;
+	}
+
+	.portrait-frame::before,
+	.portrait-frame::after {
+		position: absolute;
+		z-index: 1;
+		width: 1.375rem;
+		height: 1.375rem;
+		border: solid var(--accent);
+		pointer-events: none;
+		content: '';
+	}
+
+	.portrait-frame::before {
+		top: -0.125rem;
+		left: -0.125rem;
+		border-width: 2px 0 0 2px;
+	}
+
+	.portrait-frame::after {
+		right: -0.125rem;
+		bottom: -0.125rem;
+		border-width: 0 2px 2px 0;
+	}
+
+	.portrait-frame img {
+		width: 100%;
+		image-rendering: pixelated;
+	}
+
+	@media (max-width: 49rem) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		h1 {
+			max-width: none;
+			font-size: clamp(3.125rem, 10.5vw, 5.25rem);
+		}
+
+		.portrait-stage {
+			max-width: 25rem;
+			justify-self: start;
+		}
+	}
+</style>
